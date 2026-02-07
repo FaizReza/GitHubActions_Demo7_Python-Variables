@@ -1,8 +1,9 @@
 ---
 # create variables at workflow, job and step level
 name: variables in python workflow
-on: 
- push:
+on: workflow_dispatch
+# on: 
+#  push:
 env:
    PYTHON_VERSION: 3.9
 jobs:
