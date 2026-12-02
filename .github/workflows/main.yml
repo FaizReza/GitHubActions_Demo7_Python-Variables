@@ -11,11 +11,11 @@ jobs:
    runs-on: ubuntu-latest
    steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Setup python ${{ env.PYTHON_VERSION }}        #workflow level variable
       #like in jenkins we use parameters = param.variable
       # in GitHub we use it like  ${{}}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
        python-version: ${{ env.PYTHON_VERSION }}          #workflow level variable
   job2-job-variables:
@@ -25,9 +25,9 @@ jobs:
      JOB_PYTHON_VERSION: 3.15
    steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Setup python ${{ env.JOB_PYTHON_VERSION }}    #job level variable
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
        python-version: ${{ env.JOB_PYTHON_VERSION }}    #job level variable
   job3-step-variables:
@@ -35,11 +35,11 @@ jobs:
    runs-on: ubuntu-latest
    steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Setup python
       env:
        STEP-PYTHON-VERSION: 3.15
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
        python-version: ${{ env.STEP-PYTHON-VERSION }}     #step level variable
     - name: Print app message
