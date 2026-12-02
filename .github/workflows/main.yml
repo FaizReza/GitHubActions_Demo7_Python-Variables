@@ -5,7 +5,7 @@ on: workflow_dispatch
 # on: 
 #  push:
 env:
-   PYTHON_VERSION: 3.9
+   PYTHON_VERSION: 3.15
 jobs:
   job1-workflow-variables:
    runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
    needs: job1-workflow-variables
    runs-on: ubuntu-latest
    env:
-     JOB_PYTHON_VERSION: 3.8
+     JOB_PYTHON_VERSION: 3.15
    steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
       uses: actions/checkout@v4
     - name: Setup python
       env:
-       STEP-PYTHON-VERSION: 3.12
+       STEP-PYTHON-VERSION: 3.16
       uses: actions/setup-python@v5
       with:
        python-version: ${{ env.STEP-PYTHON-VERSION }}     #step level variable
